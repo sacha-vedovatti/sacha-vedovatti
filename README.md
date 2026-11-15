@@ -43,16 +43,15 @@
 | [**R-Type**](https://github.com/sacha-vedovatti/R-Type) | EPITECH R-Type Game Project (Uploaded) | ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) |
 | [**KTS Academy**](https://github.com/sacha-vedovatti/kts_academy) | A Fabric mod for Cobblemon Academy 2.0 | ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) |
 | [**DAMI**](https://github.com/sacha-vedovatti/DAMI) | Display your Apple Music activity on Discord | ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) |
-| **RPG Project** *(2027)* | An RPG game — coming soon | ![Godot](https://img.shields.io/badge/Godot-478CBF?style=flat-square&logo=godotengine&logoColor=white) |
+| [**KITOSHI TCG**](https://kitoshi.fr) | An TCG on games universes ! | ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) |
  
 ---
  
 ## 📊 Stats
  
 <div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=sacha-vedovatti&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=sacha-vedovatti&layout=compact&theme=tokyonight&hide_border=true&langs_count=6" />
-</div>
+  <img height="170" src="https://github-stats-extended.vercel.app/api?username=sacha-vedovatti&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" />
+  <img height="170" src="https://github-stats-extended.vercel.app/api/top-langs/?username=sacha-vedovatti&layout=compact&theme=tokyonight&hide_border=true&langs_count=6" /></div>
 <div align="center">
   <img src="https://streak-stats.demolab.com?user=sacha-vedovatti&theme=tokyonight&hide_border=true" />
 </div>
