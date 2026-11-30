@@ -1,0 +1,135 @@
+# ============================================================================
+#  .zshrc — Oh My Zsh + Powerlevel10k
+#  Installé par install.sh — modifie librement, tes ajouts vont dans ~/.zshrc.local
+# ============================================================================
+
+# --- Instant prompt Powerlevel10k (doit rester tout en haut) -----------------
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# --- Oh My Zsh ---------------------------------------------------------------
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_CUSTOM="${ZSH_CUSTOM:-$ZSH/custom}"
+ZSH_THEME="powerlevel10k/powerlevel10k"
+
+# Mises à jour automatiques d'Oh My Zsh tous les 14 jours, sans demander
+zstyle ':omz:update' mode auto
+zstyle ':omz:update' frequency 14
+
+HYPHEN_INSENSITIVE="true"        # "_" et "-" équivalents en complétion
+COMPLETION_WAITING_DOTS="true"   # petits points pendant une complétion lente
+HIST_STAMPS="yyyy-mm-dd"
+
+# zsh-completions doit être ajouté au fpath avant compinit
+fpath+=("$ZSH_CUSTOM/plugins/zsh-completions/src")
+
+# --- Plugins -----------------------------------------------------------------
+# Plugins intégrés à Oh My Zsh
+plugins=(
+  git                     # alias git (gst, gco, gp, glog…)
+  sudo                    # Échap Échap → ajoute "sudo" devant la commande
+  extract                 # `extract fichier.tar.gz` pour n'importe quelle archive
+  colored-man-pages       # pages man en couleur
+  copypath                # copie le chemin courant dans le presse-papier
+  copyfile                # copie le contenu d'un fichier
+  history                 # alias h, hs (recherche historique)
+  command-not-found       # suggère le paquet à installer
+  web-search              # `google truc`, `ddg truc`
+)
+
+# Plugins intégrés, activés seulement si l'outil est installé
+(( $+commands[docker] ))  && plugins+=(docker docker-compose)
+(( $+commands[kubectl] )) && plugins+=(kubectl)
+(( $+commands[npm] ))     && plugins+=(npm)
+(( $+commands[fzf] ))     && plugins+=(fzf)
+(( $+commands[zoxide] ))  && plugins+=(zoxide)
+
+# Plugins externes (clonés par install.sh) — l'ordre compte :
+# zsh-syntax-highlighting doit être avant history-substring-search
+for p in zsh-autosuggestions you-should-use zsh-syntax-highlighting zsh-history-substring-search; do
+  [[ -d "$ZSH_CUSTOM/plugins/$p" ]] && plugins+=("$p")
+done
+
+source "$ZSH/oh-my-zsh.sh"
+
+# --- Historique --------------------------------------------------------------
+HISTSIZE=50000
+SAVEHIST=50000
+setopt HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS SHARE_HISTORY
+
+# --- Réglages des plugins ----------------------------------------------------
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#6c7086"
+bindkey '^ ' autosuggest-accept           # Ctrl+Espace accepte la suggestion
+
+# Flèches haut/bas : recherche dans l'historique avec ce qui est déjà tapé
+if (( $+functions[history-substring-search-up] )); then
+  bindkey '^[[A' history-substring-search-up
+  bindkey '^[[B' history-substring-search-down
+  bindkey '^[OA' history-substring-search-up
+  bindkey '^[OB' history-substring-search-down
+fi
+
+# Complétion : insensible à la casse + menu avec couleurs
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' menu select
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+
+# --- Outils modernes (alias seulement s'ils sont installés) ------------------
+# eza : ls avec icônes
+if (( $+commands[eza] )); then
+  alias ls='eza --icons=auto --group-directories-first'
+  alias ll='eza -lh --icons=auto --group-directories-first --git'
+  alias la='eza -lah --icons=auto --group-directories-first --git'
+  alias lt='eza --tree --level=2 --icons=auto'
+else
+  alias ll='ls -lh'
+  alias la='ls -lAh'
+fi
+
+# bat : cat avec coloration syntaxique (s'appelle "batcat" sur Debian/Ubuntu)
+if (( $+commands[batcat] )) && ! (( $+commands[bat] )); then
+  alias bat='batcat'
+fi
+if (( $+commands[bat] || $+commands[batcat] )); then
+  alias cat='bat --paging=never --style=plain'
+  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+  export MANROFFOPT="-c"
+fi
+
+# fd s'appelle "fdfind" sur Debian/Ubuntu
+(( $+commands[fdfind] )) && ! (( $+commands[fd] )) && alias fd='fdfind'
+
+# fzf : utilise fd et bat pour la recherche / l'aperçu si disponibles
+if (( $+commands[fzf] )); then
+  export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --info=inline"
+  if (( $+commands[fd] || $+commands[fdfind] )); then
+    _fd=$( (( $+commands[fd] )) && echo fd || echo fdfind )
+    export FZF_DEFAULT_COMMAND="$_fd --type f --hidden --exclude .git"
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    unset _fd
+  fi
+fi
+
+# --- Alias pratiques ---------------------------------------------------------
+alias ..='cd ..'
+alias ...='cd ../..'
+alias c='clear'
+alias reload='exec zsh'
+alias zshrc='${EDITOR:-nano} ~/.zshrc'
+alias ports='ss -tulpn 2>/dev/null || netstat -an'
+alias myip='curl -s https://ifconfig.me; echo'
+alias mkdir='mkdir -p'
+
+# mkcd dossier → crée le dossier et entre dedans
+mkcd() { mkdir -p "$1" && cd "$1"; }
+
+export EDITOR="${EDITOR:-nano}"
+export PATH="$HOME/.local/bin:$PATH"
+
+# --- Personnalisation locale (non écrasée par une réinstallation) -----------
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# --- Powerlevel10k : `p10k configure` pour relancer l'assistant -------------
+[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
