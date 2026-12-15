@@ -41,9 +41,9 @@
 |--------|-------------|-------|
 | [**MIA — Minecraft IA**](https://github.com/sacha-vedovatti/MIA) | A minimal Minecraft bot subject for EPITECH Coding Club | ![JS](https://img.shields.io/badge/JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
 | [**R-Type**](https://github.com/sacha-vedovatti/R-Type) | EPITECH R-Type Game Project (Uploaded) | ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) |
-| [**KTS Academy**](https://github.com/sacha-vedovatti/kts_academy) | A Fabric mod for Cobblemon Academy 2.0 | ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) |
 | [**DAMI**](https://github.com/sacha-vedovatti/DAMI) | Display your Apple Music activity on Discord | ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) |
 | [**KITOSHI TCG**](https://kitoshi.fr) | An TCG on games universes ! | ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) |
+| **KITOSHI ACADEMY 3** (Soon) | A Cobblemon experience | ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) |
  
 ---
  
